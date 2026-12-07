@@ -1,0 +1,2 @@
+-keep class org.nanohttpd.** { *; }
+-keep class ai.recon.wifi.portal.** { *; }
