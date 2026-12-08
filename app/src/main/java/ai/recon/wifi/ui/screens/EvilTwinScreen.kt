@@ -26,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.TextUnitType
 import ai.recon.wifi.portal.CaptivePortalServer
 import ai.recon.wifi.portal.CredentialStore
 import ai.recon.wifi.ui.components.HexCard
@@ -113,7 +115,7 @@ fun EvilTwinScreen(onBack: () -> Unit) {
                         modifier = Modifier.weight(1f)
                     ) {
                         if (running) {
-                            server?.stopServer()
+                            server?.stop()
                             server = null
                             running = false
                             log("!! portal halted")
@@ -122,10 +124,10 @@ fun EvilTwinScreen(onBack: () -> Unit) {
                                 log(">> captured $u : $p")
                             }
                             try {
-                                srv.startServer()
+                                srv.start()
                                 server = srv
                                 running = true
-                                log(">> portal up on ${srv.hostAddress}")
+                                log(">> portal up on localhost:8080")
                                 log(">> join hotspot '$ssid' then open browser")
                             } catch (e: Exception) {
                                 log("!! bind failed: ${e.message}")

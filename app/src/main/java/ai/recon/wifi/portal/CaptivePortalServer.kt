@@ -7,7 +7,7 @@ class CaptivePortalServer(
     private val onCapture: (String, String) -> Unit
 ) : NanoHTTPD(8080) {
 
-    override fun serve(session: Session): Response {
+    override fun serve(session: IHTTPSession): Response {
         return when {
             session.method == Method.POST -> handlePost(session)
             session.uri == "/login.html" -> page(LOGIN_HTML)
@@ -15,10 +15,9 @@ class CaptivePortalServer(
         }
     }
 
-    private fun handlePost(session: Session): Response {
-        val params = session.parseBody()
-        val user = params["user"] ?: session.parameters["user"]?.firstOrNull() ?: ""
-        val pass = params["pass"] ?: session.parameters["pass"]?.firstOrNull() ?: ""
+    private fun handlePost(session: IHTTPSession): Response {
+        val user = session.parameters["user"]?.firstOrNull() ?: ""
+        val pass = session.parameters["pass"]?.firstOrNull() ?: ""
 
         if (user.isNotBlank() || pass.isNotBlank()) {
             store.add(user, pass)

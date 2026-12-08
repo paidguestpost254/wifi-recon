@@ -148,4 +148,3 @@ private fun OpTile(code: String, title: String, desc: String, onClick: () -> Uni
     }
 }
 
-private fun Int.sp() = androidx.compose.ui.unit.TextUnit(this.toFloat(), androidx.compose.ui.unit.TextUnitType.Sp)

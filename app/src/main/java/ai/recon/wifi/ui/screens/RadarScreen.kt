@@ -137,5 +137,3 @@ private fun ApRow(ap: AccessPoint) {
         )
     }
 }
-
-private fun Int.sp() = androidx.compose.ui.unit.TextUnit(this.toFloat(), androidx.compose.ui.unit.TextUnitType.Sp)

@@ -16,7 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,8 +47,8 @@ private val bootLines = listOf(
 @Composable
 fun BootScreen(onReady: () -> Unit) {
     val visible = remember { mutableStateListOf<String>() }
-    var index by remember { mutableIntStateOf(0) }
-    var progress by remember { mutableIntStateOf(0) }
+    var index by remember { mutableStateOf(0) }
+    var progress by remember { mutableStateOf(0) }
 
     LaunchedEffect(Unit) {
         for (line in bootLines) {
