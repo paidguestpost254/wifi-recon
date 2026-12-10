@@ -15,13 +15,23 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import ai.recon.wifi.root.RootShell
 import ai.recon.wifi.ui.components.GlitchText
 import ai.recon.wifi.ui.components.HexCard
 import ai.recon.wifi.ui.components.ScanLineOverlay
+import ai.recon.wifi.ui.theme.AlertRed
+import ai.recon.wifi.ui.theme.AmberWarn
+import ai.recon.wifi.ui.theme.BodyMono
 import ai.recon.wifi.ui.theme.ButtonShape
 import ai.recon.wifi.ui.theme.DataValue
 import ai.recon.wifi.ui.theme.DisplayTitle
@@ -40,6 +50,14 @@ fun DashboardScreen(
     onOpenEvilTwin: () -> Unit,
     onOpenCrackLab: () -> Unit
 ) {
+    val context = LocalContext.current
+    var isRooted by remember { mutableStateOf<Boolean?>(null) }
+
+    DisposableEffect(Unit) {
+        isRooted = RootShell.isRootAvailable()
+        onDispose { }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -64,22 +82,29 @@ fun DashboardScreen(
 
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "operator: field_unit // mode: passive",
-                style = ai.recon.wifi.ui.theme.BodyMono.copy(color = TextMuted)
+                text = "operator: hussaine // mode: ${if (isRooted == true) "full power" else "passive"}",
+                style = BodyMono.copy(color = TextMuted)
             )
 
-            Spacer(Modifier.height(22.dp))
+            Spacer(Modifier.height(16.dp))
 
             HexCard(label = "SUBSYSTEM STATUS", accent = true) {
                 StatusRow("RF SCANNER", "READY", MatrixGreen)
                 StatusRow("PORT MAPPER", "IDLE", TextSecondary)
                 StatusRow("PORTAL FORGE", "STANDBY", NeonViolet)
                 StatusRow("CRACK ENGINE", "ARMED", MatrixGreen)
+                if (isRooted != null) {
+                    StatusRow(
+                        "ROOT ACCESS",
+                        if (isRooted == true) "GRANTED" else "DENIED",
+                        if (isRooted == true) MatrixGreen else AlertRed
+                    )
+                }
             }
 
             Spacer(Modifier.height(16.dp))
 
-            Text(text = "// SELECT OPERATION", style = SectionLabel)
+            Text(text = "// OPERATIONS", style = SectionLabel)
             Spacer(Modifier.height(10.dp))
 
             OpTile(
@@ -103,10 +128,60 @@ fun DashboardScreen(
                 onClick = onOpenCrackLab
             )
 
+            if (isRooted == true) {
+                Spacer(Modifier.height(20.dp))
+
+                Text(
+                    text = "// HUSSAINE POWER MODE",
+                    style = SectionLabel.copy(color = AmberWarn)
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "root detected — advanced attacks unlocked",
+                    style = BodyMono.copy(color = TextMuted)
+                )
+                Spacer(Modifier.height(10.dp))
+
+                RootOpTile(
+                    code = "04",
+                    title = "MONITOR MODE",
+                    desc = "Switch WiFi chip to raw frame capture mode",
+                    onClick = { }
+                )
+                Spacer(Modifier.height(10.dp))
+                RootOpTile(
+                    code = "05",
+                    title = "DEAUTH ATTACK",
+                    desc = "Disconnect targets from their access point",
+                    onClick = { }
+                )
+                Spacer(Modifier.height(10.dp))
+                RootOpTile(
+                    code = "06",
+                    title = "HANDSHAKE CAPTURE",
+                    desc = "Grab WPA 4-way handshake for offline cracking",
+                    onClick = { }
+                )
+                Spacer(Modifier.height(10.dp))
+                RootOpTile(
+                    code = "07",
+                    title = "WPS BRUTE FORCE",
+                    desc = "PIN attack on WPS-enabled routers",
+                    onClick = { }
+                )
+                Spacer(Modifier.height(10.dp))
+                RootOpTile(
+                    code = "08",
+                    title = "PROBE SNIFFER",
+                    desc = "Detect devices probing for known networks",
+                    onClick = { }
+                )
+            }
+
             Spacer(Modifier.height(24.dp))
             Text(
-                text = "no root · no otg · software only",
-                style = ai.recon.wifi.ui.theme.BodyMono.copy(color = TextMuted)
+                text = "WiFiRecon by Hussaine · ${if (isRooted == true) "root enabled" else "no root · no otg · software only"}",
+                style = BodyMono.copy(color = TextMuted)
             )
         }
     }
@@ -120,7 +195,7 @@ private fun StatusRow(name: String, value: String, color: androidx.compose.ui.gr
             .padding(vertical = 5.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text = name, style = ai.recon.wifi.ui.theme.BodyMono.copy(color = TextSecondary))
+        Text(text = name, style = BodyMono.copy(color = TextSecondary))
         Text(text = value, style = DataValue.copy(color = color, fontSize = 13.sp()))
     }
 }
@@ -137,14 +212,34 @@ private fun OpTile(code: String, title: String, desc: String, onClick: () -> Uni
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = code, style = DataValue.copy(color = NeonViolet))
-            Spacer(Modifier.height(0.dp))
             Text(
                 text = "  $title",
-                style = ai.recon.wifi.ui.theme.BodyMono.copy(color = MatrixGreen)
+                style = BodyMono.copy(color = MatrixGreen)
             )
         }
         Spacer(Modifier.height(6.dp))
-        Text(text = desc, style = ai.recon.wifi.ui.theme.BodyMono.copy(color = TextMuted, fontSize = 12.sp()))
+        Text(text = desc, style = BodyMono.copy(color = TextMuted, fontSize = 12.sp()))
     }
 }
 
+@Composable
+private fun RootOpTile(code: String, title: String, desc: String, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(ButtonShape)
+            .background(VoidElevated)
+            .clickable(onClick = onClick)
+            .padding(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = code, style = DataValue.copy(color = AmberWarn))
+            Text(
+                text = "  $title",
+                style = BodyMono.copy(color = AmberWarn)
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(text = desc, style = BodyMono.copy(color = TextMuted, fontSize = 12.sp()))
+    }
+}

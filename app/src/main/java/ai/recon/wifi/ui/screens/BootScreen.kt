@@ -62,7 +62,7 @@ fun BootScreen(onReady: () -> Unit) {
     }
 
     val barProgress by animateFloatAsState(
-        targetValue = progress / 100f,
+                targetValue = progress.toFloat() / 100f,
         animationSpec = tween(280),
         label = "bootbar"
     )

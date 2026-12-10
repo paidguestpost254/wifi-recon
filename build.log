@@ -19,10 +19,8 @@ WARNING:The option setting 'android.aapt2FromMavenOverride=/tmp/armtools/build-t
 > Task :app:parseDebugLocalResources UP-TO-DATE
 > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksDebug UP-TO-DATE
-> Task :app:processDebugMainManifest UP-TO-DATE
-> Task :app:processDebugManifest UP-TO-DATE
-> Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
@@ -40,18 +38,18 @@ WARNING:The option setting 'android.aapt2FromMavenOverride=/tmp/armtools/build-t
 > Task :app:validateSigningDebug UP-TO-DATE
 > Task :app:writeDebugAppMetadata UP-TO-DATE
 > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
 > Task :app:compileDebugKotlin
-w: file:///home/andrax/wifi-recon/app/src/main/java/ai/recon/wifi/ui/components/GlitchText.kt:29:9 Variable 'shift' is never used
-w: file:///home/andrax/wifi-recon/app/src/main/java/ai/recon/wifi/ui/screens/CrackLabScreen.kt:48:9 Variable 'context' is never used
-w: file:///home/andrax/wifi-recon/app/src/main/java/ai/recon/wifi/ui/theme/Theme.kt:37:5 Parameter 'darkTheme' is never used
+w: file:///tmp/wifi-recon/app/src/main/java/ai/recon/wifi/ui/screens/DashboardScreen.kt:53:9 Variable 'context' is never used
 
-> Task :app:compileDebugJavaWithJavac
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
 > Task :app:mergeDebugJavaResource
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 6m 31s
-32 actionable tasks: 7 executed, 25 up-to-date
+BUILD SUCCESSFUL in 3m 36s
+32 actionable tasks: 9 executed, 23 up-to-date
