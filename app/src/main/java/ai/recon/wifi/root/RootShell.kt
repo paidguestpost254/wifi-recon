@@ -4,24 +4,42 @@ import java.io.DataOutputStream
 
 object RootShell {
 
+    private val suPaths = listOf(
+        "/system/bin/su",
+        "/system/xbin/su",
+        "/sbin/su",
+        "/su/bin/su",
+        "/data/local/xbin/su",
+        "/data/local/bin/su",
+        "/system/sd/xbin/su",
+        "/system/bin/failsafe/su",
+        "/vendor/bin/su",
+        "su"
+    )
+
     fun isRootAvailable(): Boolean {
-        return try {
-            val process = Runtime.getRuntime().exec(arrayOf("/system/bin/su", "-c", "id"))
-            val exitCode = process.waitFor()
-            exitCode == 0
-        } catch (_: Exception) {
+        for (path in suPaths) {
             try {
-                val process = Runtime.getRuntime().exec(arrayOf("/system/xbin/su", "-c", "id"))
-                process.waitFor() == 0
+                val process = Runtime.getRuntime().exec(path)
+                val os = DataOutputStream(process.outputStream)
+                os.writeBytes("id\n")
+                os.flush()
+                os.writeBytes("exit\n")
+                os.flush()
+                val output = process.inputStream.bufferedReader().readText()
+                val exitCode = process.waitFor()
+                if (exitCode == 0 && output.contains("uid=0")) {
+                    return true
+                }
             } catch (_: Exception) {
-                false
             }
         }
+        return false
     }
 
     fun execute(command: String): String {
         return try {
-            val process = Runtime.getRuntime().exec(arrayOf("/system/bin/su"))
+            val process = Runtime.getRuntime().exec(findSuPath())
             val os = DataOutputStream(process.outputStream)
             os.writeBytes("$command\n")
             os.flush()
@@ -35,7 +53,7 @@ object RootShell {
 
     fun executeBlocking(command: String): Int {
         return try {
-            val process = Runtime.getRuntime().exec(arrayOf("/system/bin/su"))
+            val process = Runtime.getRuntime().exec(findSuPath())
             val os = DataOutputStream(process.outputStream)
             os.writeBytes("$command\n")
             os.flush()
@@ -45,5 +63,16 @@ object RootShell {
         } catch (_: Exception) {
             -1
         }
+    }
+
+    private fun findSuPath(): Array<String> {
+        for (path in suPaths) {
+            try {
+                Runtime.getRuntime().exec(arrayOf(path, "-c", "id")).waitFor()
+                return arrayOf(path, "-c")
+            } catch (_: Exception) {
+            }
+        }
+        return arrayOf("su", "-c")
     }
 }
