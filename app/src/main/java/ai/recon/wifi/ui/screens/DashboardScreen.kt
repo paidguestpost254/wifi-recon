@@ -1,6 +1,7 @@
 package ai.recon.wifi.ui.screens
 
 import androidx.compose.foundation.background
+import ai.recon.wifi.ui.screens.sp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import ai.recon.wifi.root.RootShell
+import kotlinx.coroutines.launch
 import ai.recon.wifi.ui.components.GlitchText
 import ai.recon.wifi.ui.components.HexCard
 import ai.recon.wifi.ui.components.ScanLineOverlay
@@ -53,8 +55,10 @@ fun DashboardScreen(
     val context = LocalContext.current
     var isRooted by remember { mutableStateOf<Boolean?>(null) }
 
-    DisposableEffect(Unit) {
-        isRooted = RootShell.isRootAvailable()
+        DisposableEffect(Unit) {
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            isRooted = RootShell.isRootAvailable()
+        }
         onDispose { }
     }
 
