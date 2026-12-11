@@ -41,13 +41,17 @@ WARNING:The option setting 'android.aapt2FromMavenOverride=/tmp/armtools/build-t
 > Task :app:writeDebugAppMetadata UP-TO-DATE
 > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
 > Task :app:compileDebugKotlin
+w: file:///tmp/wifi-recon/app/src/main/java/ai/recon/wifi/root/RootToolsScreen.kt:165:50 Parameter 'running' is never used
+w: file:///tmp/wifi-recon/app/src/main/java/ai/recon/wifi/root/RootToolsScreen.kt:199:51 Parameter 'capturing' is never used
+w: file:///tmp/wifi-recon/app/src/main/java/ai/recon/wifi/ui/screens/DashboardScreen.kt:56:9 Variable 'context' is never used
+
 > Task :app:compileDebugJavaWithJavac UP-TO-DATE
-> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:mergeDebugJavaResource
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 2m 35s
-32 actionable tasks: 4 executed, 28 up-to-date
+BUILD SUCCESSFUL in 3m 38s
+32 actionable tasks: 5 executed, 27 up-to-date

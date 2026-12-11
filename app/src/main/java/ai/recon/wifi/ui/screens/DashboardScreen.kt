@@ -50,7 +50,8 @@ import ai.recon.wifi.ui.theme.VoidElevated
 fun DashboardScreen(
     onOpenRadar: () -> Unit,
     onOpenEvilTwin: () -> Unit,
-    onOpenCrackLab: () -> Unit
+    onOpenCrackLab: () -> Unit,
+    onOpenRootTools: () -> Unit
 ) {
     val context = LocalContext.current
     var isRooted by remember { mutableStateOf<Boolean?>(null) }
@@ -147,39 +148,39 @@ fun DashboardScreen(
                 Spacer(Modifier.height(10.dp))
 
                 RootOpTile(
-                    code = "04",
-                    title = "MONITOR MODE",
-                    desc = "Switch WiFi chip to raw frame capture mode",
-                    onClick = { }
-                )
-                Spacer(Modifier.height(10.dp))
-                RootOpTile(
-                    code = "05",
-                    title = "DEAUTH ATTACK",
-                    desc = "Disconnect targets from their access point",
-                    onClick = { }
-                )
-                Spacer(Modifier.height(10.dp))
-                RootOpTile(
-                    code = "06",
-                    title = "HANDSHAKE CAPTURE",
-                    desc = "Grab WPA 4-way handshake for offline cracking",
-                    onClick = { }
-                )
-                Spacer(Modifier.height(10.dp))
-                RootOpTile(
-                    code = "07",
-                    title = "WPS BRUTE FORCE",
-                    desc = "PIN attack on WPS-enabled routers",
-                    onClick = { }
-                )
-                Spacer(Modifier.height(10.dp))
-                RootOpTile(
-                    code = "08",
-                    title = "PROBE SNIFFER",
-                    desc = "Detect devices probing for known networks",
-                    onClick = { }
-                )
+    code = "04",
+    title = "MONITOR MODE",
+    desc = "Switch WiFi chip to raw frame capture mode",
+    onClick = onOpenRootTools
+)
+Spacer(Modifier.height(10.dp))
+RootOpTile(
+    code = "05",
+    title = "DEAUTH ATTACK",
+    desc = "Disconnect targets from their access point",
+    onClick = onOpenRootTools
+)
+Spacer(Modifier.height(10.dp))
+RootOpTile(
+    code = "06",
+    title = "HANDSHAKE CAPTURE",
+    desc = "Grab WPA 4-way handshake for offline cracking",
+    onClick = onOpenRootTools
+)
+Spacer(Modifier.height(10.dp))
+RootOpTile(
+    code = "07",
+    title = "WPS BRUTE FORCE",
+    desc = "PIN attack on WPS-enabled routers",
+    onClick = onOpenRootTools
+)
+Spacer(Modifier.height(10.dp))
+RootOpTile(
+    code = "08",
+    title = "PROBE SNIFFER",
+    desc = "Detect devices probing for known networks",
+    onClick = onOpenRootTools
+)
             }
 
             Spacer(Modifier.height(24.dp))
